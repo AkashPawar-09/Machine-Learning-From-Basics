@@ -1,8 +1,6 @@
 # 08 - Tensors
 
-Simple notes for beginners.
-
-Topics covered:
+### Topics covered:
 
 1. What are Tensors
 2. 0D Tensor (Scalar)
