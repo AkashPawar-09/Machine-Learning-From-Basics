@@ -52,17 +52,6 @@ flowchart LR
     P4 --> C4["Privacy and ethics"]
 ```
 
-| Question to answer | Why it matters |
-|---|---|
-| What exactly is the problem and who is affected? | Gives the goal and the users |
-| Is ML really needed, or are simple rules enough? | ML adds cost and complexity |
-| What type of ML problem is it? | Decides the algorithms and the data needed |
-| How will success be measured (business and ML metrics)? | Defines when the model is good enough |
-| What data exists, and can it be used legally? | Decides whether the project is feasible |
-| What are the limits on time, cost, speed, and explainability? | Shapes the model choice |
-
-Output: problem statement, success metrics, and a project plan.
-
 ---
 
 ## 2. Gathering Data
@@ -304,6 +293,8 @@ Output: a model that stays accurate, plus a record of its performance.
 
 ## MLDLC compared with SDLC
 
+#### SDLC (Software Development Life Cycle)
+
 | Aspect | Traditional software (SDLC) | Machine learning (MLDLC) |
 |---|---|---|
 | Logic | Written by developers as rules | Learned from data |
@@ -315,6 +306,8 @@ Output: a model that stays accurate, plus a record of its performance.
 | Result | Deterministic | Probabilistic |
 
 ## MLDLC and CRISP-DM
+
+#### CRISP-DM (Cross-Industry Standard Process for Data Mining)
 
 CRISP-DM is an older standard process for data mining with six phases. The two line up closely:
 
