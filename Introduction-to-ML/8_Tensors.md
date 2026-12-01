@@ -1,4 +1,4 @@
-# 08 - Tensors
+# 08 - Tensors 
 
 ### Topics covered:
 
