@@ -1,5 +1,16 @@
 # 04 - Instance-based and Model-based Learning
 
+## Table of Contents
+
+1. [Instance-based Learning](#1-instance-based-learning)
+2. [Model-based Learning](#2-model-based-learning)
+3. [Which one to use](#3-which-one-to-use)
+4. [Difference between Instance-based and Model-based Learning](#4-difference-between-instance-based-and-model-based-learning)
+5. [Summary](#summary)
+6. [Further Reading](#further-reading)
+
+---
+
 This topic is about how a model generalizes: by remembering the training examples, or by learning a general rule from them.
 
 ```mermaid
@@ -28,22 +39,22 @@ flowchart LR
 
 Instance-based learning memorizes the training examples (instances) and generalizes to a new case by comparing it with the stored ones using a similarity (distance) measure. It does not build an explicit model. The data itself is the model.
 
-It is also called memory-based learning or lazy learning, because the real work is delayed until a prediction is requested.
+It is also called **memory-based learning** or **lazy learning**, because the real work is delayed until a prediction is requested.
 
 ### How it works
 
 ```mermaid
 flowchart TD
-    A["Store all training instances"] --> B["New instance arrives"]
+    A[("Store all training instances")] --> B["New instance arrives"]
     B --> C["Measure similarity to every stored instance"]
     C --> D["Select the most similar instances"]
-    D --> E["Predict from them (vote or average)"]
+    D --> E(["Predict from them (vote or average)"])
 ```
 
 ### Important points
 
 - Training is almost nothing: just store the data.
-- Prediction is slow, because each query is compared with the stored data (about O(n) for n instances).
+- Prediction is slow, because each query is compared with the stored data (about `O(n)` for `n` instances).
 - Needs a lot of memory, since all training data must be kept.
 - Makes local decisions, so it can handle complex and irregular decision boundaries.
 - Adapts easily to new data: just add the new instances.
@@ -80,17 +91,17 @@ flowchart TD
 
 Model-based learning builds a general model from the training examples, then uses the model to make predictions. The model summarises the pattern in the data (for example, a formula, a set of rules, or a decision boundary). After training, the training data is no longer needed for prediction.
 
-It is also called eager learning, because the work is done during training.
+It is also called **eager learning**, because the work is done during training.
 
 ### How it works
 
 ```mermaid
 flowchart TD
-    A["Training data"] --> B["Choose a model type"]
+    A[("Training data")] --> B["Choose a model type"]
     B --> C["Fit the model parameters by minimising a cost function"]
     C --> D["Trained model (training data no longer needed)"]
-    E["New instance arrives"] --> D
-    D --> F["Predict using the model"]
+    E(["New instance arrives"]) --> D
+    D --> F(["Predict using the model"])
 ```
 
 ### Important points
@@ -131,13 +142,13 @@ flowchart TD
 ## 3. Which one to use
 
 ```mermaid
-flowchart LR
-    Q1["Is the dataset large?"]
-    Q1 -->|"Yes"| MB["Model-based"]
-    Q1 -->|"No"| Q2["Need very fast predictions?"]
+flowchart TD
+    Q1{"Is the dataset large?"}
+    Q1 -->|"Yes"| MB(["Model-based"])
+    Q1 -->|"No"| Q2{"Need very fast predictions?"}
     Q2 -->|"Yes"| MB
-    Q2 -->|"No"| Q3["Is the pattern complex and irregular?"]
-    Q3 -->|"Yes"| IB["Instance-based"]
+    Q2 -->|"No"| Q3{"Is the pattern complex and irregular?"}
+    Q3 -->|"Yes"| IB(["Instance-based"])
     Q3 -->|"No"| MB
 ```
 

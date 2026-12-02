@@ -1,5 +1,17 @@
 # 06 - Applications of Machine Learning in Various Fields
 
+## Table of Contents
+
+1. [Transportation](#1-transportation)
+2. [Banking](#2-banking)
+3. [Retail](#3-retail)
+4. [Manufacturing](#4-manufacturing)
+5. [Consumer Internet](#5-consumer-internet)
+6. [Conclusion](#conclusion)
+7. [Further Reading](#further-reading)
+
+---
+
 Machine learning is used wherever there is data and a decision to make. This chapter covers five sectors: transportation, banking, retail, manufacturing, and the consumer internet. Each sector has a flow diagram and a table with the application, its description, and its business impact.
 
 ```mermaid
@@ -48,21 +60,21 @@ flowchart LR
 Transportation systems produce large streams of data (GPS, sensors, cameras, tickets), which ML turns into predictions and decisions.
 
 ```mermaid
-flowchart LR
-    A["Data: GPS, sensors, cameras, ticketing"] --> B["ML analysis"]
+flowchart TD
+    A[("Data: GPS, sensors, cameras, ticketing")] --> B["ML analysis"]
     B --> C{"What is the goal?"}
     C -->|"Travel time"| D["Traffic prediction and ETA"]
     C -->|"Demand"| E["Demand forecasting and pricing"]
     C -->|"Safety"| F["Driver assistance"]
     C -->|"Reliability"| G["Predictive maintenance"]
-    D --> H["Shorter trips and lower fuel use"]
-    E --> I["Better vehicle utilization"]
-    F --> J["Fewer accidents"]
-    G --> K["Less unplanned downtime"]
+    D --> H(["Shorter trips and lower fuel use"])
+    E --> I(["Better vehicle utilization"])
+    F --> J(["Fewer accidents"])
+    G --> K(["Less unplanned downtime"])
 ```
 
 | Application | Description | Business Impact |
-|---|---|---|
+| --- | --- | --- |
 | Traffic prediction and ETA | Learns from historical and live traffic data to predict congestion and arrival times, and suggests faster routes | Shorter travel times, lower fuel cost, and more reliable arrival estimates |
 | Demand forecasting and dynamic pricing | Predicts ride or booking demand by area and time, matches drivers with riders, and adjusts prices to demand | Shorter waits for customers, better driver utilization, and higher revenue |
 | Driver assistance and autonomous driving | Computer vision and sensor data detect lanes, vehicles, signs, and pedestrians to assist or replace the driver | Higher safety, lower risk of human error, and new mobility services |
@@ -77,16 +89,16 @@ flowchart LR
 Banks hold large amounts of labelled transaction and customer history, which suits ML for risk, fraud, and personalization.
 
 ```mermaid
-flowchart LR
-    A["Loan application"] --> B["ML algorithm analysis"]
+flowchart TD
+    A(["Loan application"]) --> B["ML algorithm analysis"]
     B --> C{"Risk assessment"}
-    C -->|"Low risk"| D["Approved"]
-    C -->|"High risk"| E["Manual review"]
-    C -->|"Very high risk"| F["Rejected"]
+    C -->|"Low risk"| D(["Approved"])
+    C -->|"High risk"| E(["Manual review"])
+    C -->|"Very high risk"| F(["Rejected"])
 ```
 
 | Application | Description | Business Impact |
-|---|---|---|
+| --- | --- | --- |
 | Credit risk assessment | Analyses the applicant's profile and history against past repayment and default patterns to score risk | Fewer bad loans, faster approvals, and consistent decisions |
 | Fraud detection | Flags card and online transactions that differ from a customer's normal behaviour or match known fraud patterns | Lower financial losses and stronger customer trust |
 | Customer segmentation | Groups customers by behaviour, income, and product use | Better targeted products and higher product adoption |
@@ -102,21 +114,21 @@ flowchart LR
 Retail combines purchase history, browsing, and stock data, which makes it a natural fit for ML.
 
 ```mermaid
-flowchart LR
-    A["Data: purchases, browsing, stock, prices"] --> B["ML analysis"]
+flowchart TD
+    A[("Data: purchases, browsing, stock, prices")] --> B["ML analysis"]
     B --> C{"What is the goal?"}
     C -->|"Sell more"| D["Recommendations and basket analysis"]
     C -->|"Stock right"| E["Demand forecasting"]
     C -->|"Price right"| F["Dynamic pricing"]
     C -->|"Keep customers"| G["Churn prediction and segmentation"]
-    D --> H["Higher sales per customer"]
-    E --> I["Fewer stock-outs and less waste"]
-    F --> J["Better margins"]
-    G --> K["Higher customer retention"]
+    D --> H(["Higher sales per customer"])
+    E --> I(["Fewer stock-outs and less waste"])
+    F --> J(["Better margins"])
+    G --> K(["Higher customer retention"])
 ```
 
 | Application | Description | Business Impact |
-|---|---|---|
+| --- | --- | --- |
 | Recommendation systems | Suggest products based on similar items and similar customers | Higher sales, larger baskets, and a more personal shopping experience |
 | Demand forecasting and inventory optimization | Predicts how much of each product will sell, by store and time | Fewer stock-outs, less overstock and waste, and lower storage cost |
 | Dynamic pricing | Adjusts prices using demand, competition, stock level, and time | Better margins and faster clearing of slow stock |
@@ -132,21 +144,21 @@ flowchart LR
 Factories generate sensor, machine, and quality data, which ML uses to keep production running and products consistent.
 
 ```mermaid
-flowchart LR
-    A["Data: sensors, machine logs, images"] --> B["ML analysis"]
+flowchart TD
+    A[("Data: sensors, machine logs, images")] --> B["ML analysis"]
     B --> C{"What is the goal?"}
     C -->|"Machine health"| D["Predictive maintenance"]
     C -->|"Product quality"| E["Visual inspection"]
     C -->|"Efficiency"| F["Process optimization"]
     C -->|"Planning"| G["Production and supply planning"]
-    D --> H["Less unplanned downtime"]
-    E --> I["Fewer defects reach customers"]
-    F --> J["Higher yield and lower waste"]
-    G --> K["Better use of materials and capacity"]
+    D --> H(["Less unplanned downtime"])
+    E --> I(["Fewer defects reach customers"])
+    F --> J(["Higher yield and lower waste"])
+    G --> K(["Better use of materials and capacity"])
 ```
 
 | Application | Description | Business Impact |
-|---|---|---|
+| --- | --- | --- |
 | Predictive maintenance | Learns normal machine behaviour from vibration, temperature, and pressure data and warns before a failure | Less unplanned downtime and lower maintenance cost |
 | Visual quality inspection | Cameras and computer vision detect defects on the production line | Higher and more consistent quality, with fewer defective products shipped |
 | Process optimization | Finds the machine settings that improve yield and reduce scrap | Higher output and lower material waste |
@@ -161,21 +173,21 @@ flowchart LR
 Consumer internet services (search, social media, streaming, messaging, online marketplaces) serve very large numbers of users, so they depend on ML for personalization and safety.
 
 ```mermaid
-flowchart LR
-    A["Data: clicks, searches, views, messages"] --> B["ML analysis"]
+flowchart TD
+    A[("Data: clicks, searches, views, messages")] --> B["ML analysis"]
     B --> C{"What is the goal?"}
     C -->|"Find"| D["Search ranking"]
     C -->|"Engage"| E["Content recommendation"]
     C -->|"Protect"| F["Spam and abuse detection"]
     C -->|"Monetize"| G["Ad targeting"]
-    D --> H["Faster, more relevant results"]
-    E --> I["More time spent and loyalty"]
-    F --> J["Safer platform and trust"]
-    G --> K["Higher ad revenue"]
+    D --> H(["Faster, more relevant results"])
+    E --> I(["More time spent and loyalty"])
+    F --> J(["Safer platform and trust"])
+    G --> K(["Higher ad revenue"])
 ```
 
 | Application | Description | Business Impact |
-|---|---|---|
+| --- | --- | --- |
 | Search ranking and autocomplete | Ranks results and predicts queries based on relevance and user behaviour | More relevant results and higher user satisfaction |
 | Content recommendation | Suggests videos, music, posts, and products based on behaviour and similar users | Higher engagement, longer sessions, and better retention |
 | Spam and abuse detection | Classifies spam emails, fake accounts, and harmful content | Safer platforms, lower moderation cost, and user trust |
@@ -203,7 +215,7 @@ flowchart LR
 How the ideas from earlier chapters show up in the applications:
 
 | Application | Typical learning type | Typical training mode | Main challenge to watch |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Credit risk assessment | Supervised (classification) | Batch, retrained on a schedule | Biased or unrepresentative data, explainability |
 | Fraud detection | Supervised and unsupervised (anomaly detection) | Frequent or online updates | Concept drift and very few fraud examples |
 | Customer segmentation | Unsupervised (clustering) | Batch | Hard to validate, results need interpretation |
@@ -215,7 +227,7 @@ How the ideas from earlier chapters show up in the applications:
 | Visual quality inspection | Supervised (classification) | Batch | Needs many labelled images and new product variants |
 | Spam and abuse detection | Supervised (classification) | Online or frequent updates | Attackers change tactics, so models go stale |
 
-Key takeaways:
+**Key takeaways:**
 
 - ML adds the most value where there is a lot of data and a repeated decision: approve or reject, recommend or not, repair now or later.
 - The business impact usually comes from three things: saving cost, reducing risk, and improving the customer experience.

@@ -1,5 +1,16 @@
 # 03 - Batch Learning and Online Learning
 
+## Table of Contents
+
+1. [Batch Learning](#1-batch-learning)
+2. [Online Learning](#2-online-learning)
+3. [Which one to use](#3-which-one-to-use)
+4. [Difference between Batch Learning and Online Learning](#4-difference-between-batch-learning-and-online-learning)
+5. [Summary](#summary)
+6. [Further Reading](#further-reading)
+
+---
+
 This topic is about how a model is trained over time: all at once, or step by step as data arrives.
 
 ```mermaid
@@ -29,11 +40,11 @@ Batch learning (also called offline learning) trains the model on the entire ava
 
 ```mermaid
 flowchart TD
-    A["Collect the full dataset"] --> B["Train the model on all data"]
+    A[("Collect the full dataset")] --> B["Train the model on all data"]
     B --> C["Evaluate on test data"]
-    C --> D["Deploy the model (frozen)"]
+    C --> D(["Deploy the model (frozen)"])
     D --> E["Data changes over time"]
-    E --> F["Collect new plus old data"]
+    E --> F[("Collect new plus old data")]
     F --> B
 ```
 
@@ -42,13 +53,13 @@ flowchart TD
 - Training is done offline, usually on a schedule (daily, weekly, monthly).
 - Needs the whole dataset in memory or storage during training.
 - Takes a lot of time and compute, so it cannot be done too often.
-- Model performance slowly decays as the real world changes. This is called model rot or data drift.
+- Model performance slowly decays as the real world changes. This is called **model rot** or **data drift**.
 - Works with almost any algorithm, and results are stable and reproducible.
 
 ### Advantages and limitations
 
 | Advantages | Limitations |
-|---|---|
+| --- | --- |
 | Simple to build, test, and debug | Slow and costly to retrain |
 | Stable and reproducible results | Cannot adapt quickly to new data |
 | Works with any algorithm | Needs large memory and compute for big data |
@@ -79,7 +90,7 @@ Online learning (also called incremental learning) trains the model step by step
 
 ```mermaid
 flowchart TD
-    A["Start with an initial model"] --> B["New data arrives (instance or mini-batch)"]
+    A(["Start with an initial model"]) --> B[("New data arrives<br/>(instance or mini-batch)")]
     B --> C["Model makes a prediction"]
     C --> D["Compare with the true answer"]
     D --> E["Update the model a little"]
@@ -90,17 +101,17 @@ flowchart TD
 
 - The model keeps learning after deployment, so it adapts quickly to change.
 - Old data can be discarded after it is learned, which saves storage.
-- Out-of-core learning: very large datasets that do not fit in memory are loaded in chunks and learned chunk by chunk.
-- The learning rate controls how fast the model adapts:
-  - High learning rate: adapts fast but quickly forgets old data and is sensitive to noise.
-  - Low learning rate: learns slowly but is more stable and less affected by noise and outliers.
-- Risk: bad or noisy data can degrade the model quickly, so performance must be monitored and learning paused if needed.
+- **Out-of-core learning:** very large datasets that do not fit in memory are loaded in chunks and learned chunk by chunk.
+- The **learning rate** controls how fast the model adapts:
+  - **High learning rate:** adapts fast but quickly forgets old data and is sensitive to noise.
+  - **Low learning rate:** learns slowly but is more stable and less affected by noise and outliers.
+- **Risk:** bad or noisy data can degrade the model quickly, so performance must be monitored and learning paused if needed.
 - Only algorithms that support incremental updates can be used (for example, SGD-based models).
 
 ### Advantages and limitations
 
 | Advantages | Limitations |
-|---|---|
+| --- | --- |
 | Adapts quickly to changing data | Bad data can quickly hurt the model |
 | Low memory use, works on huge or streaming data | Needs constant monitoring |
 | Cheap and fast updates | Harder to test and reproduce |
@@ -125,12 +136,12 @@ flowchart TD
 ## 3. Which one to use
 
 ```mermaid
-flowchart LR
-    Q1["Does data arrive continuously?"]
-    Q1 -->|"Yes"| Q2["Do patterns change fast?"]
-    Q1 -->|"No"| BL["Batch learning"]
-    Q2 -->|"Yes"| OL["Online learning"]
-    Q2 -->|"No"| Q3["Is the data too big for memory?"]
+flowchart TD
+    Q1{"Does data arrive continuously?"}
+    Q1 -->|"Yes"| Q2{"Do patterns change fast?"}
+    Q1 -->|"No"| BL(["Batch learning"])
+    Q2 -->|"Yes"| OL(["Online learning"])
+    Q2 -->|"No"| Q3{"Is the data too big for memory?"}
     Q3 -->|"Yes"| OL
     Q3 -->|"No"| BL
 ```
@@ -142,7 +153,7 @@ In practice, many systems combine both: batch learning for the initial model, th
 ## 4. Difference between Batch Learning and Online Learning
 
 | Aspect | Batch Learning | Online Learning |
-|---|---|---|
+| --- | --- | --- |
 | Also called | Offline learning | Incremental learning |
 | Training data | Entire dataset at once | One instance or small mini-batches over time |
 | Learning | Once, then frozen | Continuous |
@@ -163,7 +174,7 @@ In practice, many systems combine both: batch learning for the initial model, th
 ## Summary
 
 | Point | Batch | Online |
-|---|---|---|
+| --- | --- | --- |
 | One-line idea | Learn from all data at once, then freeze | Learn continuously, a little at a time |
 | Update | Retrain from scratch | Incremental |
 | Strength | Stable and simple | Fast adaptation, low memory |
