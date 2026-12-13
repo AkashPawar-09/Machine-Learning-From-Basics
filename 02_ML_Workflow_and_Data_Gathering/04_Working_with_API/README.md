@@ -1,4 +1,4 @@
-# 05 - Fetching Data from an API
+# 04 - Fetching Data from an API
 
 ## Table of Contents
 
