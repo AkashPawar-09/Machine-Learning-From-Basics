@@ -1,0 +1,41 @@
+customer_id,age,gender,review,education,purchased
+1,24,Male,Good,High School,No
+2,29,Female,Excellent,Undergraduate,Yes
+3,35,Male,Average,Post Graduate,No
+4,42,Female,Good,High School,Yes
+5,28,Male,Excellent,Undergraduate,Yes
+6,50,Female,Poor,High School,No
+7,33,Male,Average,Post Graduate,No
+8,26,Female,Good,Undergraduate,Yes
+9,45,Male,Excellent,Post Graduate,Yes
+10,31,Female,Poor,High School,No
+11,27,Male,Good,Undergraduate,No
+12,38,Female,Average,Post Graduate,Yes
+13,40,Male,Excellent,Undergraduate,Yes
+14,23,Female,Poor,High School,No
+15,36,Male,Good,Post Graduate,Yes
+16,29,Female,Average,Undergraduate,No
+17,44,Male,Excellent,High School,Yes
+18,32,Female,Good,Post Graduate,Yes
+19,25,Male,Poor,Undergraduate,No
+20,37,Female,Average,High School,No
+21,41,Male,Good,Undergraduate,Yes
+22,28,Female,Excellent,Post Graduate,Yes
+23,34,Male,Average,High School,No
+24,46,Female,Good,Undergraduate,Yes
+25,27,Male,Poor,High School,No
+26,39,Female,Excellent,Undergraduate,Yes
+27,30,Male,Good,Post Graduate,Yes
+28,43,Female,Average,High School,No
+29,26,Male,Excellent,Undergraduate,Yes
+30,35,Female,Poor,Post Graduate,No
+31,48,Male,Good,High School,Yes
+32,29,Female,Average,Undergraduate,No
+33,33,Male,Excellent,Post Graduate,Yes
+34,40,Female,Good,High School,Yes
+35,24,Male,Poor,Undergraduate,No
+36,37,Female,Excellent,High School,Yes
+37,31,Male,Average,Post Graduate,No
+38,45,Female,Good,Undergraduate,Yes
+39,28,Male,Excellent,Post Graduate,Yes
+40,36,Female,Poor,High School,No
